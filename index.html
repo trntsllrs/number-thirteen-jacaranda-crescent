@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>No. 13 Jacaranda Crescent</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="world-canvas"></canvas>
+
+    <header id="hud-top">
+      <div class="hud-left">
+        <div class="loop-badge" id="loop-counter">LOOP 1</div>
+        <div class="clock-display">
+          <span id="clock-time">05:30 AM</span>
+          <span id="clock-phase" class="phase-tag">PRE-DAWN</span>
+        </div>
+        <div class="speed-controls" role="group" aria-label="Time Speed">
+          <button class="speed-btn" data-speed="0.5" title="Savor (0.5x)">0.5x</button>
+          <button class="speed-btn active" data-speed="1" title="Live (1x)">1x</button>
+          <button class="speed-btn" data-speed="2" title="Fast-Forward (2x)">2x</button>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div id="ambient-ticker">A cool breeze rustles the jacaranda blossoms...</div>
+      </div>
+
+      <div class="hud-right">
+        <button id="btn-audio" class="hud-btn" title="Toggle Suburban Soundscape">Sound: OFF</button>
+        <button id="btn-focus-13" class="hud-btn" title="Center Camera on House 13">No. 13</button>
+        <button id="btn-journal" class="hud-btn primary">Journal <span id="clue-badge">0</span></button>
+      </div>
+    </header>
+
+    <footer id="hud-bottom">
+      <div id="location-info">
+        <strong id="hovered-house">No. 13 Jacaranda Crescent (Your New Home)</strong>
+        <span id="hovered-detail">Click any room or yard to walk there, or drag/scroll to peek into neighbouring homes.</span>
+      </div>
+      <div id="action-buttons"></div>
+    </footer>
+
+    <div id="dialogue-modal" class="modal hidden">
+      <div class="modal-card dialogue-card">
+        <div class="dialogue-header">
+          <div>
+            <span id="dlg-house-tag" class="tag">HOUSE 13</span>
+            <h2 id="dlg-speaker">Unpacking Boxes</h2>
+          </div>
+          <button id="dlg-close" class="icon-btn">&times;</button>
+        </div>
+        <p id="dlg-text"></p>
+        <div id="dlg-choices" class="choices-list"></div>
+      </div>
+    </div>
+
+    <div id="journal-modal" class="modal hidden">
+      <div class="modal-card journal-card">
+        <div class="journal-header">
+          <div>
+            <h2>Jacaranda Crescent Notebook</h2>
+            <p class="subtitle">Memories & life lessons persist when midnight resets the street.</p>
+          </div>
+          <button id="journal-close" class="icon-btn">&times;</button>
+        </div>
+        <div class="journal-grid">
+          <section class="journal-col">
+            <h3>Timeline & Domino Clues</h3>
+            <ul id="journal-clues" class="journal-list"></ul>
+          </section>
+          <section class="journal-col">
+            <h3>Neighbours' Strengths (Life Lessons)</h3>
+            <ul id="journal-lessons" class="journal-list"></ul>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div id="loop-overlay" class="modal hidden">
+      <div class="modal-card outcome-card">
+        <span id="outcome-tag" class="tag">08:14 PM — JACARANDA CRESCENT</span>
+        <h2 id="outcome-title">A Quiet Tragedy</h2>
+        <p id="outcome-desc"></p>
+        <div id="outcome-summary" class="outcome-box"></div>
+        <button id="btn-next-loop" class="hud-btn primary large">Wake Up at 5:30 AM (Next Loop)</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
